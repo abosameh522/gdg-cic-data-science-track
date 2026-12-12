@@ -1,0 +1,79 @@
+pipeline:
+  start_date: "2015-01-01"
+  end_date: "2024-12-31"
+  api_base_url: "https://archive-api.open-meteo.com/v1/archive"
+  request_timeout_seconds: 20
+  allow_synthetic_fallback: true
+  random_seed: 42
+
+paths:
+  raw_dir: "data/raw"
+  silver_dir: "data/silver"
+  gold_dir: "data/gold"
+  duckdb_path: "data/gold/weather_analytics.duckdb"
+  report_path: "reports/pipeline_summary.json"
+
+quality:
+  max_null_rate: 0.05
+  min_temp_c: -60.0
+  max_temp_c: 60.0
+  max_precip_mm: 500.0
+  max_wind_kmh: 250.0
+
+analytics:
+  rolling_window_days: 30
+  anomaly_zscore_threshold: 2.0
+  heatwave_percentile: 0.95
+  heatwave_min_consecutive_days: 3
+
+stations:
+  - station_id: "CAI"
+    city: "Cairo"
+    country: "Egypt"
+    latitude: 30.0444
+    longitude: 31.2357
+  - station_id: "SEA"
+    city: "Seattle"
+    country: "USA"
+    latitude: 47.6062
+    longitude: -122.3321
+  - station_id: "LON"
+    city: "London"
+    country: "UK"
+    latitude: 51.5074
+    longitude: -0.1278
+  - station_id: "NYC"
+    city: "New York"
+    country: "USA"
+    latitude: 40.7128
+    longitude: -74.0060
+  - station_id: "TYO"
+    city: "Tokyo"
+    country: "Japan"
+    latitude: 35.6762
+    longitude: 139.6503
+  - station_id: "RUH"
+    city: "Riyadh"
+    country: "Saudi Arabia"
+    latitude: 24.7136
+    longitude: 46.6753
+  - station_id: "BER"
+    city: "Berlin"
+    country: "Germany"
+    latitude: 52.5200
+    longitude: 13.4050
+  - station_id: "SYD"
+    city: "Sydney"
+    country: "Australia"
+    latitude: -33.8688
+    longitude: 151.2093
+  - station_id: "NBO"
+    city: "Nairobi"
+    country: "Kenya"
+    latitude: -1.2921
+    longitude: 36.8219
+  - station_id: "GRU"
+    city: "Sao Paulo"
+    country: "Brazil"
+    latitude: -23.5505
+    longitude: -46.6333

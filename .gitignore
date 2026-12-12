@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Data & artifacts (never commit raw or generated datasets)
+data/raw/
+data/silver/
+data/gold/
+*.parquet
+*.duckdb
+*.duckdb.wal
+reports/
+logs/
+
+# Environment
+.env
+.DS_Store
