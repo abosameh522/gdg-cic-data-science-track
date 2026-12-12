@@ -22,7 +22,7 @@ flowchart LR
 
 ## Dataset Source & Scale
 
-- **Source:** [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) (ERA5 reanalysis archive) with deterministic synthetic fallback for offline/rate-limited runs.
+- **Source:** [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) (ERA5 reanalysis archive), with an explicit deterministic **synthetic fallback generator** (`src/weather_pipeline/ingest.py`) that activates automatically if the API rate-limits (`429`) or when `--synthetic` is passed for offline runs. Each row is tagged in the `source` column (`open-meteo` vs `synthetic-fallback`).
 - **Scale:** 10 global cities (Cairo, Seattle, London, New York, Tokyo, Riyadh, Berlin, Sydney, Nairobi, Sao Paulo) across 10 years (`2015-01-01` to `2024-12-31`) = **36,530 daily station records**.
 - Raw and generated datasets are excluded from Git via `.gitignore` and reproduced via `scripts/fetch_data.py`.
 
