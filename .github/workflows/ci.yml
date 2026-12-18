@@ -20,5 +20,5 @@ jobs:
           pip install -e .
       - name: Lint with ruff
         run: ruff check src scripts tests
-      - name: Run pytest
-        run: pytest -v
+      - name: Run pytest with coverage gate (>=85%)
+        run: pytest -v --cov=weather_pipeline --cov-report=term-missing --cov-fail-under=85

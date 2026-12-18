@@ -5,19 +5,24 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
 dist/
 build/
 
-# Data & artifacts (never commit raw or generated datasets)
+# Data & artifacts (never commit raw or generated large datasets)
 data/raw/
+data/bronze/
 data/silver/
 data/gold/
+data/quarantine/
 *.parquet
 *.duckdb
 *.duckdb.wal
-reports/
+reports/*
+!reports/pipeline_summary.json
 logs/
 
 # Environment
