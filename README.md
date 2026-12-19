@@ -1,5 +1,10 @@
 # Global Climate & Meteorological Lakehouse Pipeline
 
+[![CI](https://github.com/abosameh522/gdg-cic-data-science-track/actions/workflows/ci.yml/badge.svg)](https://github.com/abosameh522/gdg-cic-data-science-track/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000.svg)](https://duckdb.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A production-grade **Bronze → Quarantine → Silver → Gold** Climate Lakehouse engineering repository analyzing **30 years (`1995–2024`)** of real historical meteorological reanalysis across **25 global cities (`273,950` daily station-days)** on **DuckDB SQL** and **Hive-partitioned Parquet**.
 
 ---
@@ -128,3 +133,7 @@ docker run --rm climate-lakehouse-pipeline run --config configs/pipeline.yaml --
 
 - **CI Pipeline (`.github/workflows/ci.yml`):** Enforces `ruff check src scripts tests` (0 errors) and `pytest -v --cov=weather_pipeline --cov-fail-under=85`.
 - **Coverage:** **35 automated tests**, **94.2% line coverage** covering Open-Meteo retry exhaustion & `RuntimeError` fallback, NASA POWER MERRA-2 failover, cross-process SHA-256 deterministic seeding, incremental caching, Quarantine Parquet sink, LOYO no-leakage & circular DOY wrapping, calendar-gap streak breaking, DuckDB/Pandas numerical parity, OLS warming trends, CLI E2E, and chart generation.
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
